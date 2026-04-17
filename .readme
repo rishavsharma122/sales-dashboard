@@ -1,0 +1,184 @@
+Good—your Node v22.22.2 + npm 10.9.7 is actually perfect for this project. We just need to set it up in a modern, clean ES Module style (no outdated syntax issues).
+
+I’ll give you a fully compatible step-by-step setup for your Sales Dashboard.
+
+🚀 SALES DASHBOARD (NODE 22 + VITE + MODERN SETUP)
+🧱 STEP 1: Create Project
+mkdir sales-dashboard
+cd sales-dashboard
+⚡ STEP 2: Frontend (Vite React)
+npm create vite@latest client
+When prompted select:
+Framework: React
+Variant: JavaScript
+Install frontend dependencies
+cd client
+npm install
+npm install axios recharts react-router-dom
+Start frontend test
+npm run dev
+🧱 STEP 3: Backend (Node 22 Modern Setup)
+
+Go back:
+
+cd ..
+mkdir server
+cd server
+npm init -y
+Install backend dependencies
+npm install express cors dotenv
+npm install nodemon --save-dev
+⚠️ IMPORTANT (Node 22 requirement)
+
+Open package.json and add:
+
+"type": "module"
+
+✔ This is REQUIRED for Node 22 (ESM support)
+
+Add dev script
+"scripts": {
+  "dev": "nodemon server.js"
+}
+🧠 STEP 4: Backend Code (Node 22 Compatible)
+📄 server.js
+import express from "express";
+import cors from "cors";
+import salesRoutes from "./routes/salesRoutes.js";
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/api/sales", salesRoutes);
+
+const PORT = 5000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+📁 Create Routes
+mkdir routes controllers data
+📄 routes/salesRoutes.js
+import express from "express";
+import { getSales } from "../controllers/salesController.js";
+
+const router = express.Router();
+
+router.get("/", getSales);
+
+export default router;
+📄 controllers/salesController.js (Node 22 FIXED)
+
+⚠️ Node 22 does NOT support old JSON import syntax safely in all setups, so we use fs.
+
+import fs from "fs";
+
+export const getSales = (req, res) => {
+  const data = JSON.parse(fs.readFileSync("./data/sales.json", "utf-8"));
+  res.json(data);
+};
+📄 data/sales.json
+[
+  { "date": "2025-01-01", "revenue": 1200, "orders": 30 },
+  { "date": "2025-02-01", "revenue": 2100, "orders": 45 },
+  { "date": "2025-03-01", "revenue": 1800, "orders": 40 }
+]
+🎨 STEP 5: Frontend Structure (Clean Setup)
+
+Inside client/src/:
+
+mkdir components pages services
+📄 API Service
+import axios from "axios";
+
+export const getSales = async () => {
+  const res = await axios.get("http://localhost:5000/api/sales");
+  return res.data;
+};
+📄 Dashboard Page
+import { useEffect, useState } from "react";
+import { getSales } from "../services/api";
+import SalesChart from "../components/SalesChart";
+
+export default function Dashboard() {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    getSales().then(setData);
+  }, []);
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>Sales Dashboard</h1>
+      <SalesChart data={data} />
+    </div>
+  );
+}
+📄 Chart Component
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+} from "recharts";
+
+export default function SalesChart({ data }) {
+  return (
+    <LineChart width={700} height={300} data={data}>
+      <XAxis dataKey="date" />
+      <YAxis />
+      <Tooltip />
+      <CartesianGrid />
+      <Line type="monotone" dataKey="revenue" />
+    </LineChart>
+  );
+}
+📄 App.jsx
+import Dashboard from "./pages/Dashboard";
+
+export default function App() {
+  return <Dashboard />;
+}
+▶️ STEP 6: Run Both Servers
+Backend
+cd server
+npm run dev
+Frontend
+cd client
+npm run dev
+⚠️ COMMON NODE 22 ISSUES (IMPORTANT)
+✔ If server crashes:
+Make sure "type": "module" is added
+Use fs instead of JSON import
+Always restart nodemon
+🚀 FINAL RESULT
+
+You will have:
+
+React dashboard (Vite)
+Node.js API (modern ES module)
+Sales chart visualization
+Real full-stack project for resume
+
+
+
+
+
+
+
+
+💡 If you want next upgrade (VERY IMPORTANT FOR JOBS)
+
+I can help you turn this into:
+
+🔐 
+Login system (JWT auth)
+📊 
+KPI cards + filters
+🌐 
+Deployment (Vercel + Render)
+💼 
+Resume + LinkedIn project description
